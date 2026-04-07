@@ -1,0 +1,194 @@
+[
+  {
+    "id": "gb_low_1",
+    "model": "gradientBoosting",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Clean Binary — Additive Trees",
+    "description": "Two well-separated classes. Watch how each boosting round adds a small correction on top of the previous.",
+    "insight": "The first tree does most of the work. Subsequent trees correct residuals that are near zero — contribution bars get smaller each round.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.7, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 60, "step": 1, "default": 10, "description": "Each round adds one tree correcting previous errors. Watch diminishing returns past round 10." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Shrinks each tree's contribution. Lower = slower learning, needs more rounds." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Depth of each weak learner tree. GB typically uses shallow trees (depth 1-3)." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Fraction of training data used per round. <1.0 adds stochasticity (Stochastic GB)." }
+    ]
+  },
+  {
+    "id": "gb_low_2",
+    "model": "gradientBoosting",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Learning Rate vs Rounds",
+    "description": "Set learning_rate=0.5 and n_rounds=5. Then try learning_rate=0.05 and n_rounds=50. Same result?",
+    "insight": "Learning rate and n_rounds are inversely related. Small LR + many rounds = large LR + few rounds, roughly. But small LR is more forgiving.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 0.8, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 100, "step": 1, "default": 5, "description": "Try 5 rounds with high LR vs 50 rounds with low LR." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.5, "description": "Start high (0.5) then lower it and increase rounds to compensate." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Keep shallow to isolate LR/rounds trade-off." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Keep at 1.0 for this case to remove stochasticity." }
+    ]
+  },
+  {
+    "id": "gb_low_3",
+    "model": "gradientBoosting",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Three Classes",
+    "description": "Three-class problem. GB uses one-vs-rest per round — 3 trees added per boosting round.",
+    "insight": "Multi-class GB trains K trees per round (one per class). n_rounds=10 with 3 classes = 30 trees total. Contribution chart shows per-class corrections.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 150, "std": 0.6, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 50, "step": 1, "default": 10, "description": "Each round adds 3 trees (one per class)." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Shrinkage per round." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Depth of each weak learner." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Training data fraction per round." }
+    ]
+  },
+  {
+    "id": "gb_low_4",
+    "model": "gradientBoosting",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Stochastic GB — Subsample Effect",
+    "description": "Reduce subsample to 0.5 — each tree trains on half the data. Noisy but often better generalisation.",
+    "insight": "Stochastic GB (subsample < 1) reduces correlation between trees, like random forests. It also enables OOB-style error estimates.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 60, "step": 1, "default": 20, "description": "More rounds needed with subsample < 1 to compensate for noisy gradients." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Keep low when using subsampling." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Keep shallow with stochastic GB." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.5, "description": "Drag from 1.0 to 0.3 — watch boundary become slightly noisier but sometimes sharper." }
+    ]
+  },
+  {
+    "id": "gb_medium_1",
+    "model": "gradientBoosting",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Overfitting with Too Many Rounds",
+    "description": "Moderate overlap. Start with 5 rounds — good. Push to 100 — boundary gets jagged, overfitting noise.",
+    "insight": "GB without regularisation eventually overfits. Lower learning rate delays but doesn't prevent this. Depth and subsample are the main guards.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 150, "std": 1.4, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 150, "step": 1, "default": 5, "description": "Drag from 5 to 100 — watch training accuracy climb as boundary overfits." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Lower LR delays overfitting but doesn't prevent it." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 3, "description": "Depth 1 (stumps) resists overfitting much better than depth 3+." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Reduce to 0.5 to partially protect against overfitting." }
+    ]
+  },
+  {
+    "id": "gb_medium_2",
+    "model": "gradientBoosting",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "XOR — Boosting Finds It",
+    "description": "XOR pattern. GB of depth-1 stumps can solve XOR — each stump contributes one axis-aligned split.",
+    "insight": "GB with stumps (depth=1) additively builds complex boundaries from simple pieces. Unlike a single stump, many rounds can approximate any boundary.",
+    "dataset": { "type": "xor", "params": { "n_samples": 200, "std": 0.5 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 80, "step": 1, "default": 20, "description": "Watch the XOR pattern emerge as rounds increase from 1." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Smaller LR means cleaner gradual emergence of XOR pattern." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 4, "step": 1, "default": 1, "description": "Even depth=1 stumps can solve XOR given enough rounds!" },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Training data fraction per round." }
+    ]
+  },
+  {
+    "id": "gb_medium_3",
+    "model": "gradientBoosting",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Depth 1 vs Depth 3",
+    "description": "Three overlapping classes. Compare depth=1 (stumps, needs many rounds) vs depth=3 (fewer rounds needed).",
+    "insight": "Deeper trees capture interactions between features per round. Stumps require many additive steps to approximate what a depth-3 tree does in one.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 180, "std": 1.2, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 100, "step": 1, "default": 30, "description": "With depth=1, need ~50 rounds. With depth=3, need ~10." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Shrinkage per round." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 1, "description": "Change from 1 to 3 and reduce rounds — same accuracy, fewer trees." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Training data fraction per round." }
+    ]
+  },
+  {
+    "id": "gb_medium_4",
+    "model": "gradientBoosting",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Imbalanced Classes",
+    "description": "4:1 class ratio. GB is biased toward the majority but less severely than decision trees.",
+    "insight": "GB minimises log-loss which naturally accounts for class proportions. The boundary is closer to the minority class than a naive majority-vote model.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [160, 40], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 80, "step": 1, "default": 20, "description": "Early rounds fix bulk of majority class; later rounds refine minority boundary." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Shrinkage per round." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Depth of each weak learner." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 1.0, "description": "Training data fraction per round." }
+    ]
+  },
+  {
+    "id": "gb_hard_1",
+    "model": "gradientBoosting",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise — Early Stopping Point",
+    "description": "Heavy noise. The model starts improving then overfits. Find the round where accuracy peaks.",
+    "insight": "The training loss always decreases with more rounds — but generalisation peaks early. This is why early stopping (via validation set) is essential for GB.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 2.3, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 200, "step": 1, "default": 10, "description": "Slowly drag right — training accuracy improves but notice boundary complexity explode." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Lower LR shifts the overfitting point further right (more rounds needed)." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Depth 1 is most resistant to overfitting here." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.8, "description": "Subsample < 1 partially protects against overfitting on noise." }
+    ]
+  },
+  {
+    "id": "gb_hard_2",
+    "model": "gradientBoosting",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Ring Boundary — Many Rounds",
+    "description": "Ring dataset. GB needs many rounds of shallow trees to approximate the circular boundary.",
+    "insight": "Each stump contributes one horizontal or vertical slice of the ring. Watch contributions bar — early rounds are large, later rounds fill in the arc gradually.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.4, "ring_r_min": 2.2, "ring_r_max": 3.2 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 150, "step": 1, "default": 30, "description": "Ring needs ~50+ stumps or ~20 depth-2 trees to fully emerge." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Low LR shows smoother ring emergence across rounds." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 5, "step": 1, "default": 2, "description": "Try depth=1 and watch how many rounds it takes vs depth=3." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.8, "description": "Stochastic sampling helps avoid overfitting the ring's noise." }
+    ]
+  },
+  {
+    "id": "gb_hard_3",
+    "model": "gradientBoosting",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Hyperparameter Interaction",
+    "description": "Four classes. All four sliders interact. Find the combination that gives highest accuracy with smoothest boundary.",
+    "insight": "The holy grail: low LR + many rounds + depth 2-3 + subsample 0.7-0.8. High LR + few rounds + deep trees is the overfit recipe.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 4, "n_samples": 240, "std": 1.0, "centers": [[-3, 3], [3, 3], [-3, -3], [3, -3]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 100, "step": 1, "default": 20, "description": "Number of boosting rounds." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.1, "description": "Per-round contribution shrinkage." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Weak learner depth." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.8, "description": "Fraction of data per round." }
+    ]
+  },
+  {
+    "id": "gb_hard_4",
+    "model": "gradientBoosting",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Checkerboard — Additive Complexity",
+    "description": "4-class checkerboard. Watch how GB additively builds the staircase pattern round by round.",
+    "insight": "GB builds the checkerboard one horizontal/vertical strip at a time. Later rounds fill in corner corrections. This is the power of additive models.",
+    "dataset": { "type": "checkerboard", "params": { "n_samples": 240, "std": 0.4 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Rounds", "min": 1, "max": 150, "step": 1, "default": 40, "description": "Drag slowly from 1 — watch the checkerboard emerge additively." },
+      { "id": "learning_rate", "label": "Learning Rate", "min": 0.01, "max": 1.0, "step": 0.01, "default": 0.05, "description": "Very low LR = slow but clean emergence of the pattern." },
+      { "id": "max_depth", "label": "Tree Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Depth 2 balances expressiveness and interpretability." },
+      { "id": "subsample", "label": "Subsample Ratio", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.8, "description": "Stochastic sampling for better generalisation." }
+    ]
+  }
+]

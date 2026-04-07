@@ -1,0 +1,194 @@
+[
+  {
+    "id": "dt_low_1",
+    "model": "decisionTree",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Clean Two-Class Split",
+    "description": "Two linearly separable classes. A single split at depth 1 is enough — watch the tree stay shallow.",
+    "insight": "Perfect separation needs only one split. Increasing max_depth beyond 1 adds nodes that don't improve accuracy — this is overfitting.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 0.7, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Maximum depth of the tree. Deeper = more splits = risk of overfitting." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 2, "description": "A node must have at least this many samples to be split further." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the sample point whose decision path is highlighted in the tree." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the sample point." }
+    ]
+  },
+  {
+    "id": "dt_low_2",
+    "model": "decisionTree",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Three Classes, Triangle Layout",
+    "description": "Three classes arranged in a triangle. The tree must make two splits to separate all three.",
+    "insight": "Multi-class trees use Gini impurity at each node. Trace the sample path to see which feature the tree checks at each level.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 150, "std": 0.6, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Deeper trees create finer-grained multi-class regions." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 2, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_low_3",
+    "model": "decisionTree",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Depth Limit Effect",
+    "description": "A 4-class problem. Set max_depth=1 and gradually increase — watch new decision regions appear.",
+    "insight": "Each depth level squares the potential number of regions. depth=1 → 2 regions; depth=4 → up to 16. The tree only creates regions it needs.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 4, "n_samples": 200, "std": 0.5, "centers": [[-3, 3], [3, 3], [-3, -3], [3, -3]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 6, "step": 1, "default": 1, "description": "Start at 1 and drag right — watch new splits appear on the boundary." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 2, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.5, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.5, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_low_4",
+    "model": "decisionTree",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Min Samples — Pruning Effect",
+    "description": "Moderate noise on a binary dataset. Increase min_samples_split to prune small noisy nodes.",
+    "insight": "min_samples_split is a simple pruning lever. Larger values prevent the tree from splitting on noise — fewer nodes, smoother boundary.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 1.0, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 5, "description": "Allow deeper trees so min_samples_split does the pruning work." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 40, "step": 1, "default": 2, "description": "Drag from 2 to 30 — watch the decision boundary simplify." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_medium_1",
+    "model": "decisionTree",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Noisy Overlap",
+    "description": "Two classes with significant overlap near the centre. A shallow tree underfits; a deep tree memorises noise.",
+    "insight": "The optimal depth for noisy data is rarely the maximum — use min_samples_split around 10 to avoid fitting noise pockets.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 160, "std": 1.5, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 4, "description": "Watch the boundary become jagged as depth increases beyond 5." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 40, "step": 1, "default": 5, "description": "Increase to regularise the tree against noise." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_medium_2",
+    "model": "decisionTree",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "XOR Pattern",
+    "description": "Classes arranged in an XOR pattern — linearly inseparable. The tree must use multiple axis-aligned splits.",
+    "insight": "Decision trees handle XOR by making two perpendicular splits. This is something logistic regression cannot do without feature engineering.",
+    "dataset": { "type": "xor", "params": { "n_samples": 200, "std": 0.5 } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 2, "description": "depth=2 solves XOR perfectly. Watch what depth=1 misses." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 2, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -4, "max": 4, "step": 0.1, "default": 0.5, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.5, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_medium_3",
+    "model": "decisionTree",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Imbalanced Classes",
+    "description": "Class 0 has 4× more samples than Class 1. The tree is biased toward the majority class in leaf predictions.",
+    "insight": "Gini impurity is affected by class proportions. The minority class only gets leaf nodes where it forms a local majority — min_samples_split can suppress or reveal these.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [160, 40], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 4, "description": "Deeper trees can carve out minority class regions." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 40, "step": 1, "default": 5, "description": "High values suppress small minority-class pockets." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 2.0, "description": "Try placing the sample near the minority class centre." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_medium_4",
+    "model": "decisionTree",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Three Overlapping Classes",
+    "description": "Three classes with moderate noise. The tree needs depth ≥ 3 to separate all three but risks overfitting beyond depth 5.",
+    "insight": "Each additional level of depth halves the minimum leaf size. With 180 samples and depth=6, some leaves may contain only 2–3 noisy points.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 180, "std": 1.2, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Find the depth where all 3 classes are correctly separated without noise overfitting." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 40, "step": 1, "default": 5, "description": "Tune this to control leaf granularity." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_hard_1",
+    "model": "decisionTree",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise — Overfit vs Underfit",
+    "description": "Heavy noise overlaid on two classes. No depth avoids all errors — find the best trade-off.",
+    "insight": "With high noise, training accuracy keeps improving with depth but test performance peaks then falls. This is the classic bias-variance trade-off made visible.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 2.2, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 12, "step": 1, "default": 6, "description": "The boundary becomes increasingly jagged. Watch training accuracy plateau but boundary complexity explode." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 50, "step": 1, "default": 5, "description": "Increase to prevent fitting isolated noise points." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -6, "max": 6, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_hard_2",
+    "model": "decisionTree",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Circular Boundary",
+    "description": "Class 0 is a central blob, Class 1 surrounds it in a ring. Axis-aligned splits cannot perfectly capture a circle.",
+    "insight": "Decision trees approximate curved boundaries with staircase-shaped splits. More depth = finer staircase, but never a true circle.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.4, "ring_r_min": 2.2, "ring_r_max": 3.2 } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 4, "description": "Increase to see the staircase approximation get finer." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 40, "step": 1, "default": 5, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_hard_3",
+    "model": "decisionTree",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Four Interleaved Clusters",
+    "description": "Two classes each split into two sub-clusters, interleaved in 2D. The tree needs depth ≥ 4 to resolve them.",
+    "insight": "Spatially interleaved classes require many orthogonal splits. The tree path for a sample in the minority sub-cluster is long and narrow.",
+    "dataset": { "type": "multi_blob", "params": { "n_classes": 2, "blobs_per_class": 2, "n_samples": 200, "std": 0.5, "interleave": true } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 4, "description": "Below depth 4, the sub-clusters are not separated." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 3, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 2.5, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 2.5, "description": "Y coordinate of the highlighted sample." }
+    ]
+  },
+  {
+    "id": "dt_hard_4",
+    "model": "decisionTree",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Checkerboard",
+    "description": "4-class checkerboard pattern — each class is a 2×2 grid of separated blobs. Requires deep axis-aligned splits.",
+    "insight": "Checkerboards are a worst case for axis-aligned trees. Each row of squares requires a separate subtree. Observe how node count explodes with depth.",
+    "dataset": { "type": "checkerboard", "params": { "n_samples": 240, "std": 0.4 } },
+    "sliders": [
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "The checkerboard needs depth ≥ 4 to show all 4 classes." },
+      { "id": "min_samples_split", "label": "Min Samples to Split", "min": 2, "max": 30, "step": 1, "default": 3, "description": "Minimum samples required to split a node." },
+      { "id": "sample_x", "label": "Sample Point X", "min": -5, "max": 5, "step": 0.1, "default": 1.5, "description": "X coordinate of the highlighted sample." },
+      { "id": "sample_y", "label": "Sample Point Y", "min": -5, "max": 5, "step": 0.1, "default": 1.5, "description": "Y coordinate of the highlighted sample." }
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "knn_low_1",
+    "model": "knn",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Two Separable Classes",
+    "description": "Two clearly separated 2D classes. Move the test point and watch the nearest neighbors shift.",
+    "insight": "With clean separation, K barely matters — all K neighbors vote the same class. Try K=1 vs K=15.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.7, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 20, "step": 1, "default": 5, "description": "Number of nearest neighbors to consider. Higher K = smoother boundary but risks underfitting." },
+      { "id": "test_x", "label": "Test Point X", "min": -6, "max": 6, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point whose class you want to predict." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance between points is measured. Changes which neighbors are 'nearest'." }
+    ]
+  },
+  {
+    "id": "knn_low_2",
+    "model": "knn",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Three Clear Classes",
+    "description": "Three-class problem arranged in a triangle — easy visual separation.",
+    "insight": "Multi-class KNN works by majority vote. Boundary regions between three classes form Voronoi-like cells.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 150, "std": 0.6, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 20, "step": 1, "default": 5, "description": "Number of nearest neighbors to consider." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_low_3",
+    "model": "knn",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Small Dataset — Overfitting Risk",
+    "description": "Only 30 points per class. K=1 memorises every point (overfits). Increase K to generalise.",
+    "insight": "K=1 always gets training accuracy of 100% but fails on new points near the boundary. This is the bias-variance trade-off.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 60, "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 15, "step": 1, "default": 1, "description": "Start at K=1 (overfit) and increase to smooth the boundary." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_low_4",
+    "model": "knn",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Metric Comparison",
+    "description": "Anisotropic data (stretched along X). Switch metric to see how distance shape changes predictions.",
+    "insight": "Euclidean treats axes equally. Manhattan is diamond-shaped. Chebyshev uses the max axis. Shape matters when features have different scales.",
+    "dataset": { "type": "anisotropic", "params": { "n_classes": 2, "n_samples": 100, "stretch": 3.0 } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 20, "step": 1, "default": 7, "description": "Number of nearest neighbors." },
+      { "id": "test_x", "label": "Test Point X", "min": -6, "max": 6, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -3, "max": 3, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "Toggle metrics — notice how the neighborhood shape (distance rings) changes." }
+    ]
+  },
+  {
+    "id": "knn_medium_1",
+    "model": "knn",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Overlapping Classes",
+    "description": "Two classes with significant overlap near the decision boundary. No K value gives perfect separation.",
+    "insight": "Increasing K smooths away small noise-induced pockets, but too high K bleeds into the wrong class majority.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 160, "std": 1.5, "centers": [[-1.5, 0], [1.5, 0]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 30, "step": 1, "default": 5, "description": "Try K=1 (jagged, overfit) vs K=25 (smooth, underfit) to find the sweet spot." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_medium_2",
+    "model": "knn",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "Three Overlapping Classes",
+    "description": "Three classes with moderate overlap. Central region is ambiguous — small K creates noisy islands.",
+    "insight": "With 3 classes, the majority vote can split 2-1 or 1-1-1. Only K that's not a multiple of n_classes avoids ties.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 180, "std": 1.2, "centers": [[-2, -1], [2, -1], [0, 2]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 25, "step": 1, "default": 7, "description": "Avoid multiples of 3 to prevent ties in 3-class voting." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_medium_3",
+    "model": "knn",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Noisy Features",
+    "description": "2D features where one axis is mostly noise. The metric determines how much noise matters.",
+    "insight": "Euclidean treats all axes equally. On noisy data, Manhattan can be more robust because it doesn't square the noise penalty.",
+    "dataset": { "type": "noisy_feature", "params": { "n_samples": 140, "signal_std": 0.8, "noise_std": 2.5 } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 25, "step": 1, "default": 9, "description": "Higher K helps filter noise." },
+      { "id": "test_x", "label": "Test Point X", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Signal axis — this is the informative one." },
+      { "id": "test_y", "label": "Test Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Noise axis — this axis adds confusion." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "Compare metrics — Manhattan is less sensitive to noise on the Y axis." }
+    ]
+  },
+  {
+    "id": "knn_medium_4",
+    "model": "knn",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Imbalanced Classes",
+    "description": "Class 0 has 4x more points than Class 1. KNN majority vote is biased toward the majority class.",
+    "insight": "With no balancing, KNN near the boundary always votes the majority class. The boundary shifts away from the minority centroid.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [160, 40], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 30, "step": 1, "default": 5, "description": "Watch how the minority class shrinks as K increases — majority overwhelms the vote." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 2.0, "description": "Try placing the test point near the minority class centre." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_hard_1",
+    "model": "knn",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise — Three Classes",
+    "description": "Three classes with heavy noise. No clean boundary exists. KNN is sensitive to K here.",
+    "insight": "High noise makes K=1 wildly inaccurate (noise points dominate) while large K loses local structure entirely.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 210, "std": 2.0, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 40, "step": 1, "default": 11, "description": "Find the K that minimises boundary noise without losing class structure." },
+      { "id": "test_x", "label": "Test Point X", "min": -6, "max": 6, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -5, "max": 6, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_hard_2",
+    "model": "knn",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Ring vs Inner Class",
+    "description": "Class 1 forms a ring around Class 0. KNN handles this — unlike linear classifiers — if K is small enough.",
+    "insight": "KNN can capture non-linear boundaries. But as K grows, the majority ring class invades the inner class prediction.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.4, "ring_r_min": 2.5, "ring_r_max": 3.5 } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 30, "step": 1, "default": 5, "description": "Watch inner class disappear as K increases — ring majority overwhelms it." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_hard_3",
+    "model": "knn",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Many Small Clusters",
+    "description": "Each class consists of 4 small scattered sub-clusters. The true boundary is complex and fragmented.",
+    "insight": "Small K captures every sub-cluster correctly but overfits in between. This is why cross-validation is essential to pick K.",
+    "dataset": { "type": "multi_blob", "params": { "n_classes": 2, "blobs_per_class": 4, "n_samples": 200, "std": 0.4 } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 30, "step": 1, "default": 3, "description": "Try K=1 to see every sub-cluster captured, then increase to watch them merge." },
+      { "id": "test_x", "label": "Test Point X", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "X coordinate of the query point." },
+      { "id": "test_y", "label": "Test Point Y", "min": -5, "max": 5, "step": 0.1, "default": 0.0, "description": "Y coordinate of the query point." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "How distance is measured." }
+    ]
+  },
+  {
+    "id": "knn_hard_4",
+    "model": "knn",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Curse of Dimensionality Preview",
+    "description": "Data has 2 informative features + 3 pure noise features. All 5 features fed to KNN — distance is diluted.",
+    "insight": "Adding noise dimensions makes all distances converge. In high dimensions, 'nearest' becomes meaningless — this is the curse of dimensionality.",
+    "dataset": { "type": "high_dim", "params": { "n_samples": 150, "n_informative": 2, "n_noise": 3 } },
+    "sliders": [
+      { "id": "k", "label": "K (neighbors)", "min": 1, "max": 30, "step": 1, "default": 7, "description": "Higher K partly compensates for diluted distances in high dimensions." },
+      { "id": "test_x", "label": "Test Point X", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "X coordinate (informative feature 1)." },
+      { "id": "test_y", "label": "Test Point Y", "min": -4, "max": 4, "step": 0.1, "default": 0.0, "description": "Y coordinate (informative feature 2)." },
+      { "id": "metric", "label": "Distance Metric", "type": "segmented", "default": "euclidean", "options": [{"value": "euclidean", "label": "Euclidean"}, {"value": "manhattan", "label": "Manhattan"}, {"value": "chebyshev", "label": "Chebyshev"}], "description": "With noise dimensions, Manhattan often outperforms Euclidean." }
+    ]
+  }
+]

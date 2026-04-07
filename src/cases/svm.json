@@ -1,0 +1,194 @@
+[
+  {
+    "id": "svm_low_1",
+    "model": "svm",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Linearly Separable — Wide Margin",
+    "description": "Two classes with a clear gap. The linear SVM finds the maximum-margin boundary.",
+    "insight": "The margin is determined only by the support vectors — the points closest to the boundary. All other points are irrelevant.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 0.6, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Low C = wide margin, allows some misclassification. High C = tight boundary, fits every point." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Only affects RBF kernel. Low = wide influence, smooth boundary. High = tight, complex." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.6, "description": "Cluster spread — drag right to add overlap." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "linear", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Linear = straight boundary. RBF = curved. Poly = polynomial degree 3." }
+    ]
+  },
+  {
+    "id": "svm_low_2",
+    "model": "svm",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "RBF Kernel — Curved Boundary",
+    "description": "Two classes arranged so a linear boundary fails. Switch to RBF to see a curved boundary emerge.",
+    "insight": "The RBF kernel maps data into infinite dimensions implicitly. Gamma controls the 'reach' of each support vector — low gamma = wide Gaussian.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.7, "centers": [[-2, -2], [2, 2]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Regularization strength — higher C tries harder to classify all training points." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Controls Gaussian width per support vector. Try 0.1 vs 2.0." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.7, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Switch kernels to compare boundary shapes." }
+    ]
+  },
+  {
+    "id": "svm_low_3",
+    "model": "svm",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "C Controls Margin Width",
+    "description": "Slight overlap between two classes. Drag C from 0.01 to 20 and watch the margin band change.",
+    "insight": "C is the cost of margin violations. Low C = allow misclassifications for a wider margin. High C = zero tolerance, narrow margin.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 1.0, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 0.1, "description": "Start low (wide margin, some errors) and drag right to narrow the margin." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "RBF kernel width parameter." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 1.0, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "linear", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Compare margin width across kernels." }
+    ]
+  },
+  {
+    "id": "svm_low_4",
+    "model": "svm",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Kernel Comparison",
+    "description": "Diagonal boundary data. Toggle through all three kernels and observe the boundary and support vector count.",
+    "insight": "Linear needs fewer support vectors for simple data. RBF and Poly add support vectors to handle curvature — useful only when needed.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 0.8, "centers": [[-2, -2], [2, 2]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Regularization strength." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "RBF/Poly kernel width." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.8, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "linear", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Toggle — notice how support vector count changes per kernel." }
+    ]
+  },
+  {
+    "id": "svm_medium_1",
+    "model": "svm",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Soft Margin — Overlapping Classes",
+    "description": "Two classes that cannot be perfectly separated. The soft-margin SVM allows violations controlled by C.",
+    "insight": "With overlap, C controls the bias-variance tradeoff: low C underfits (wide margin, many violations), high C overfits (narrow margin, memorises outliers).",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 150, "std": 1.4, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "C=0.01 = very soft margin. C=20 = rigid boundary that memorises noise." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "RBF kernel width." },
+      { "id": "noise", "label": "Noise Level", "min": 0.5, "max": 4.0, "step": 0.1, "default": 1.4, "description": "Drag right — more overlap means higher Bayes error floor." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Compare kernels on overlapping data." }
+    ]
+  },
+  {
+    "id": "svm_medium_2",
+    "model": "svm",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "Ring — RBF Required",
+    "description": "Class 0 is a central blob, Class 1 is a surrounding ring. Linear SVM fails completely here.",
+    "insight": "RBF SVM handles ring boundaries by mapping to higher-dimensional space where the ring becomes linearly separable. Linear can't do this.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.4, "ring_r_min": 2.2, "ring_r_max": 3.2 } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 5.0, "description": "Needs moderate-to-high C to fit the circular boundary." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Key parameter here — low gamma spreads influence too far, high gamma overfits." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.4, "description": "Inner blob spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Start with Linear to see it fail, then switch to RBF." }
+    ]
+  },
+  {
+    "id": "svm_medium_3",
+    "model": "svm",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Gamma Sensitivity",
+    "description": "Two classes with slight curvature. With RBF, gamma dramatically changes the boundary complexity.",
+    "insight": "Low gamma = global boundary (few, wide Gaussians). High gamma = local boundary (many tiny Gaussians, overfits). This is the RBF's key hyperparameter.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 140, "std": 1.0, "centers": [[-2, 1], [2, -1]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 5.0, "description": "Keep C high to isolate gamma's effect." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.1, "description": "Drag from 0.01 to 5.0 — watch boundary go from smooth to spiky." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 1.0, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Use RBF to explore gamma's effect." }
+    ]
+  },
+  {
+    "id": "svm_medium_4",
+    "model": "svm",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "C vs Gamma Interaction",
+    "description": "Three classes. Both C and gamma matter — high C + high gamma = overfitting island boundaries.",
+    "insight": "C and gamma interact: high C with high gamma creates 'bubbles' around each support vector. This is a common overfitting signature in RBF SVMs.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 180, "std": 1.1, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Drag to high C — combined with high gamma creates island boundaries." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Drag to high gamma to see bubble overfitting appear." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 1.1, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Switch to linear to see clean multi-class OvR boundaries." }
+    ]
+  },
+  {
+    "id": "svm_hard_1",
+    "model": "svm",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise — C Sensitivity",
+    "description": "Heavy noise. High C tries to classify every point and produces a convoluted boundary.",
+    "insight": "In high noise, the optimal C is much lower than you'd expect. The cost of enforcing margin violations becomes worth it when noise points are everywhere.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 2.2, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 10.0, "description": "Try C=10 (overfits noise) vs C=0.1 (smoother, better generalisation)." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "RBF kernel width." },
+      { "id": "noise", "label": "Noise Level", "min": 1.0, "max": 5.0, "step": 0.1, "default": 2.2, "description": "Drag right to increase noise — watch boundary get more convoluted." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Linear is often better with high noise — fewer parameters to overfit." }
+    ]
+  },
+  {
+    "id": "svm_hard_2",
+    "model": "svm",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "XOR — Kernel Necessity",
+    "description": "XOR pattern — linearly inseparable. Only RBF or Poly can solve it, but gamma/C matter a lot.",
+    "insight": "XOR is the classic example of a problem that requires a kernel. Linear SVM achieves ~50% accuracy. RBF with correct C and gamma reaches ~100%.",
+    "dataset": { "type": "xor", "params": { "n_samples": 200, "std": 0.5 } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Increase C with RBF to fit XOR tightly." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Critical for XOR — find the gamma that produces a clean +-shaped boundary." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.5, "description": "XOR cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "linear", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Start with Linear (fails), switch to RBF, tune gamma to solve XOR." }
+    ]
+  },
+  {
+    "id": "svm_hard_3",
+    "model": "svm",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Many Support Vectors",
+    "description": "Heavy overlap produces many support vectors. High support vector count = slow prediction and near-memorisation.",
+    "insight": "An SVM with support vectors approaching n_samples has essentially memorised the training data. The kernel trick is powerful but not magic.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 1.8, "centers": [[-1.5, 0], [1.5, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 5.0, "description": "High C = more support vectors. Watch SVs count in the title." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 1.0, "description": "High gamma + high C maximises support vector count." },
+      { "id": "noise", "label": "Noise Level", "min": 0.5, "max": 4.0, "step": 0.1, "default": 1.8, "description": "More noise = more points in the margin = more SVs." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "rbf", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Linear SVM has fewer SVs on linearly separable data." }
+    ]
+  },
+  {
+    "id": "svm_hard_4",
+    "model": "svm",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Poly Kernel — Degree 3",
+    "description": "Data with a roughly cubic boundary. Poly kernel (degree 3) can fit it — RBF may overfit.",
+    "insight": "Polynomial kernels are interpretable: degree=3 means the boundary is a degree-3 polynomial surface. They can overfit like high-degree polynomials do.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 160, "std": 1.0, "centers": [[-2, 2], [2, -2]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20, "step": 0.01, "default": 1.0, "description": "Regularization — Poly can overfit at high C." },
+      { "id": "gamma", "label": "Gamma (RBF width)", "min": 0.01, "max": 5.0, "step": 0.01, "default": 0.5, "description": "Gamma affects Poly kernel too — controls the coef0 scaling." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 1.0, "description": "Cluster spread." },
+      { "id": "kernel", "label": "Kernel", "type": "segmented", "default": "poly", "options": [{"value": "linear", "label": "Linear"}, {"value": "rbf", "label": "RBF"}, {"value": "poly", "label": "Poly"}], "description": "Compare Poly vs RBF — which fits this shape more cleanly?" }
+    ]
+  }
+]

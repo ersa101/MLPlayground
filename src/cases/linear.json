@@ -1,0 +1,194 @@
+[
+  {
+    "id": "linear_low_1",
+    "model": "linear",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Clean Linear Relationship",
+    "description": "A near-perfect linear trend with minimal noise. Degree 1 fits perfectly.",
+    "insight": "When data truly is linear, polynomial_degree > 1 adds curves that chase noise. This is overfitting — more flexibility doesn't mean better fit.",
+    "dataset": { "type": "linear", "params": { "slope": 2.5, "intercept": 1.0, "noise": 0.3, "n_samples": 80 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "1 = straight line. Higher degrees add curves — watch the line contort to chase noise." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 0.3, "description": "Scatter around the true line. Low noise makes the fit easy; high noise requires regularization." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 80, "description": "More samples stabilise the fit. With fewer samples, polynomial curves become wild." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "L2 regularization — shrinks coefficients toward zero. Helps prevent overfitting at high degrees." }
+    ]
+  },
+  {
+    "id": "linear_low_2",
+    "model": "linear",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Quadratic Trend",
+    "description": "Data follows a U-shaped curve. Degree 1 underfits; degree 2 nails it.",
+    "insight": "Underfitting: degree 1 forces a straight line through curved data — systematic bias visible in residuals.",
+    "dataset": { "type": "polynomial", "params": { "coefficients": [1.0, -3.0, 2.0], "noise": 0.5, "n_samples": 80, "x_range": [-3, 3] } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "Set to 2 to match the quadratic truth. Degree 1 underfits; degree 4+ starts overfitting." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.5, "description": "Noise added to the true quadratic curve." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 80, "description": "Fewer samples make higher-degree fits more unstable." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Regularization penalises large polynomial coefficients." }
+    ]
+  },
+  {
+    "id": "linear_low_3",
+    "model": "linear",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Large Clean Dataset",
+    "description": "200 points along a noisy linear trend. Explore how sample size affects confidence.",
+    "insight": "More data stabilises even high-degree fits. With 200 points, degree 5 still looks reasonable — but the curve is still wrong.",
+    "dataset": { "type": "linear", "params": { "slope": 1.5, "intercept": 0.0, "noise": 1.0, "n_samples": 200 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "Higher degrees look reasonable here due to large sample — but still overfit." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 1.0, "description": "Scatter around the true line." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 200, "description": "Reduce sample size to see polynomial curves destabilise." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "L2 regularization strength." }
+    ]
+  },
+  {
+    "id": "linear_low_4",
+    "model": "linear",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Negative Slope",
+    "description": "A downward linear trend. Confirm that degree 1 fits and residuals are random.",
+    "insight": "Random residuals (no pattern) confirm the model has captured the signal. Systematic residuals = missing structure.",
+    "dataset": { "type": "linear", "params": { "slope": -3.0, "intercept": 5.0, "noise": 0.8, "n_samples": 80 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "Degree 1 fits a straight line. Watch residuals flatten out when degree is correct." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 0.8, "description": "Scatter around the true line." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 80, "description": "Number of data points." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "L2 regularization strength." }
+    ]
+  },
+  {
+    "id": "linear_medium_1",
+    "model": "linear",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "High Noise — Regularization Helps",
+    "description": "Heavy noise on a linear trend. High polynomial degree without regularization completely overfit.",
+    "insight": "Ridge regularization collapses a wild degree-7 curve back toward a line. α is a dial for the bias-variance trade-off.",
+    "dataset": { "type": "linear", "params": { "slope": 2.0, "intercept": 0.0, "noise": 3.0, "n_samples": 60 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 7, "description": "Start at 7 to see overfitting, then reduce or add regularization." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 6.0, "step": 0.1, "default": 3.0, "description": "Heavy noise makes low-degree fit necessary." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 60, "description": "Fewer points amplify overfitting." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Increase α to tame the wild polynomial curve." }
+    ]
+  },
+  {
+    "id": "linear_medium_2",
+    "model": "linear",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "Cubic Data — Find the Right Degree",
+    "description": "True signal is cubic (degree 3). Degree 1 and 2 underfit; degree 8+ overfit.",
+    "insight": "The sweet spot is degree 3. Residual pattern changes as you tune degree — systematic arcs = underfit, jagged = overfit.",
+    "dataset": { "type": "polynomial", "params": { "coefficients": [0.5, 1.0, -2.0, 0.5], "noise": 1.2, "n_samples": 100, "x_range": [-3, 3] } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "Find the degree that eliminates systematic arc in the residuals." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 1.2, "description": "Noise makes it harder to determine the right degree visually." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 100, "description": "With few samples, even degree 3 looks unstable." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Ridge can stabilise high-degree fits without reducing degree." }
+    ]
+  },
+  {
+    "id": "linear_medium_3",
+    "model": "linear",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Small Dataset — Instability",
+    "description": "Only 20 points. Polynomial fits become wildly unstable. Regularization is essential.",
+    "insight": "With n=20 and degree=7, the model has more parameters than meaningful data. Ridge regularization is the only safe path.",
+    "dataset": { "type": "linear", "params": { "slope": 1.8, "intercept": -1.0, "noise": 1.5, "n_samples": 20 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 6, "description": "At degree 6 with 20 points, the curve is completely unreliable." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 1.5, "description": "Noise level." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 20, "description": "Increase sample size and watch high-degree fits stabilise." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Absolutely required here — try α=5 to rescue the curve." }
+    ]
+  },
+  {
+    "id": "linear_medium_4",
+    "model": "linear",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Outliers Distort the Fit",
+    "description": "A linear dataset with 3 extreme outliers. Ordinary regression is pulled toward them.",
+    "insight": "OLS minimises squared errors, so outliers have disproportionate pull. Regularization won't fix outlier problems — that requires robust regression.",
+    "dataset": { "type": "outlier", "params": { "slope": 2.0, "intercept": 0.0, "noise": 0.5, "n_samples": 80, "n_outliers": 5, "outlier_scale": 6.0 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 1, "description": "Degree 1 is already distorted by outliers. Higher degree chases them aggressively." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.5, "description": "Background noise level (separate from outliers)." },
+      { "id": "sample_size", "label": "Sample Size", "min": 20, "max": 200, "step": 10, "default": 80, "description": "More inliers dilute outlier influence." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Ridge does NOT fix outlier problems — it just shrinks all coefficients." }
+    ]
+  },
+  {
+    "id": "linear_hard_1",
+    "model": "linear",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "Overfit vs Regularize",
+    "description": "High-degree polynomial, small sample, high noise. Find the α that rescues the curve.",
+    "insight": "There's no single right answer — α too low: wild oscillations; α too high: flat line (underfits). The optimal is in between.",
+    "dataset": { "type": "polynomial", "params": { "coefficients": [1.0, -2.0, 1.0], "noise": 2.5, "n_samples": 30, "x_range": [-3, 3] } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 8, "description": "Keep at 8 — this is the overfit scenario. Tune α to tame it." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 6.0, "step": 0.1, "default": 2.5, "description": "High noise compounds the overfitting." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 30, "description": "Small sample = few constraints on a degree-8 polynomial." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Find the α that gives the smoothest reasonable fit — not flat, not wild." }
+    ]
+  },
+  {
+    "id": "linear_hard_2",
+    "model": "linear",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Sinusoidal Data (Model Mismatch)",
+    "description": "True signal is a sine wave. Polynomial regression approximates it — but never perfectly.",
+    "insight": "Polynomial regression can approximate periodic functions locally, but extrapolation breaks instantly. This is model misspecification.",
+    "dataset": { "type": "sinusoidal", "params": { "amplitude": 3.0, "frequency": 1.0, "noise": 0.5, "n_samples": 80, "x_range": [0, 6] } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 3, "description": "Higher degrees approximate sine better in range, but fail outside the data." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.5, "description": "Noise on the sine wave." },
+      { "id": "sample_size", "label": "Sample Size", "min": 20, "max": 200, "step": 10, "default": 80, "description": "More samples help the polynomial trace the curve." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Regularization smooths the polynomial approximation." }
+    ]
+  },
+  {
+    "id": "linear_hard_3",
+    "model": "linear",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Extreme Outliers + High Degree",
+    "description": "Dense outlier cluster pulls the fit far off. High degree chases outliers frantically.",
+    "insight": "Squared loss gives outliers quadratic influence. No regularization fixes this — you'd need Huber loss or RANSAC.",
+    "dataset": { "type": "outlier", "params": { "slope": 1.5, "intercept": 0.0, "noise": 0.4, "n_samples": 60, "n_outliers": 8, "outlier_scale": 10.0 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 5, "description": "See how degree 5 contorts entirely to chase the outlier cluster." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.4, "description": "Background noise (separate from outliers)." },
+      { "id": "sample_size", "label": "Sample Size", "min": 20, "max": 200, "step": 10, "default": 60, "description": "Number of inlier samples (outlier count stays fixed)." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "Ridge barely helps here — outliers dominate regardless." }
+    ]
+  },
+  {
+    "id": "linear_hard_4",
+    "model": "linear",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Degree vs Sample — The Parameter Count Trap",
+    "description": "Slide sample_size down to 10 while keeping degree at 9. The fit has more parameters than data points.",
+    "insight": "When parameters ≥ samples, the model perfectly interpolates noise — R²=1 but generalisation is zero. Regularization is the only rescue.",
+    "dataset": { "type": "linear", "params": { "slope": 1.0, "intercept": 0.0, "noise": 1.0, "n_samples": 100 } },
+    "sliders": [
+      { "id": "polynomial_degree", "label": "Polynomial Degree", "min": 1, "max": 9, "step": 1, "default": 9, "description": "Keep at 9. Reduce sample_size to 10 to hit the parameter count trap." },
+      { "id": "noise_level", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 1.0, "description": "Noise level." },
+      { "id": "sample_size", "label": "Sample Size", "min": 10, "max": 200, "step": 10, "default": 100, "description": "Reduce to 10 — with degree 9 there are 10 parameters for 10 points. Perfect interpolation." },
+      { "id": "regularization", "label": "Ridge (α)", "min": 0.0, "max": 10.0, "step": 0.1, "default": 0.0, "description": "α > 0 prevents the perfect-interpolation collapse even with n ≤ p." }
+    ]
+  }
+]

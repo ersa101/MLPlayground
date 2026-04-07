@@ -1,0 +1,185 @@
+[
+  {
+    "id": "kmeans_low_1",
+    "model": "kmeans",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Well-Separated Clusters",
+    "description": "Three clearly distinct clusters with tight spread. Try matching K to the true number of clusters.",
+    "insight": "When K matches the true cluster count, inertia drops sharply. Elbow point = correct K.",
+    "dataset": { "type": "synthetic", "params": { "n_clusters": 3, "std": 0.5, "n_samples": 150 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 3, "description": "Number of cluster centroids. The algorithm partitions data into exactly K groups." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 50, "step": 1, "default": 10, "description": "Maximum steps for centroid convergence. Low values let you watch centroids move in real time." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Controls centroid initialisation. Different seeds can lead to different local optima." }
+    ]
+  },
+  {
+    "id": "kmeans_low_2",
+    "model": "kmeans",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Two Clear Groups",
+    "description": "Classic two-class separation. Overshoot K to see how extras split a cluster.",
+    "insight": "Extra centroids split good clusters rather than finding new ones — K-Means always uses exactly K.",
+    "dataset": { "type": "synthetic", "params": { "n_clusters": 2, "std": 0.7, "n_samples": 120 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 8, "step": 1, "default": 2, "description": "Start at 2 then increase to see cluster splitting." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 50, "step": 1, "default": 10, "description": "Maximum steps for centroid convergence." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 7, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_low_3",
+    "model": "kmeans",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Four Compact Clusters",
+    "description": "Four tight clusters on a grid layout. Easy to identify visually.",
+    "insight": "Tight clusters with clear gaps converge quickly — try max_iter=3 to see early convergence.",
+    "dataset": { "type": "synthetic", "params": { "n_clusters": 4, "std": 0.4, "n_samples": 200 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 4, "description": "Number of cluster centroids." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 20, "step": 1, "default": 3, "description": "Low iteration count lets you watch convergence step by step." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 0, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_low_4",
+    "model": "kmeans",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Slightly Spread Clusters",
+    "description": "Three clusters with moderate spread — still easy but requires more iterations.",
+    "insight": "Increasing std means more overlap at boundaries and slower convergence.",
+    "dataset": { "type": "synthetic", "params": { "n_clusters": 3, "std": 1.0, "n_samples": 180 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 3, "description": "Number of cluster centroids." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 50, "step": 1, "default": 20, "description": "More iterations needed as cluster spread increases." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_medium_1",
+    "model": "kmeans",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Overlapping Clusters",
+    "description": "Three clusters with significant spread — boundaries are ambiguous. K-Means will struggle at the boundaries.",
+    "insight": "K-Means uses hard assignments. Boundary points can flip as centroids move — no probability, just nearest wins.",
+    "dataset": { "type": "synthetic", "params": { "n_clusters": 3, "std": 1.8, "n_samples": 200 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 3, "description": "Number of cluster centroids." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 100, "step": 1, "default": 30, "description": "Overlapping clusters need more iterations to converge." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Seed affects boundary assignment — try different values." },
+      { "id": "n_init", "label": "Re-initialisations", "min": 1, "max": 20, "step": 1, "default": 5, "description": "Run K-Means N times with different seeds, pick best. Increases stability." }
+    ]
+  },
+  {
+    "id": "kmeans_medium_2",
+    "model": "kmeans",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "Imbalanced Cluster Sizes",
+    "description": "One large cluster, two small ones. K-Means tends to split large clusters incorrectly.",
+    "insight": "K-Means minimises variance — large clusters get split rather than kept whole when sizes are imbalanced.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [200, 30, 30], "std": 0.8 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Try K=2 vs K=3 to see how size imbalance tricks the algorithm." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 50, "step": 1, "default": 20, "description": "Maximum convergence steps." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_medium_3",
+    "model": "kmeans",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Five Clusters with Noise",
+    "description": "Five clusters with moderate noise points scattered outside cluster areas.",
+    "insight": "K-Means has no noise concept — every point gets assigned. Noise pulls centroids off-centre.",
+    "dataset": { "type": "noisy", "params": { "n_clusters": 5, "std": 0.8, "noise_ratio": 0.1, "n_samples": 250 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 12, "step": 1, "default": 5, "description": "True cluster count is 5 — try guessing with and without noise context." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 100, "step": 1, "default": 30, "description": "Noise-distorted centroids need more iterations." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 13, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_medium_4",
+    "model": "kmeans",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Elongated Clusters",
+    "description": "Anisotropic (stretched) clusters — K-Means assumes spherical clusters and fails here.",
+    "insight": "K-Means uses Euclidean distance, so it expects round clusters. Elongated shapes are misassigned.",
+    "dataset": { "type": "anisotropic", "params": { "n_clusters": 3, "n_samples": 180 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 3, "description": "Even with correct K, elongated clusters confuse K-Means." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 100, "step": 1, "default": 50, "description": "Many iterations still won't fix the shape mismatch." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_hard_1",
+    "model": "kmeans",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise Environment",
+    "description": "Four clusters buried in heavy noise. Finding the right K is non-trivial.",
+    "insight": "In high noise, inertia changes gradually — the elbow is blurred. K-Means is fundamentally not noise-aware.",
+    "dataset": { "type": "noisy", "params": { "n_clusters": 4, "std": 1.0, "noise_ratio": 0.3, "n_samples": 300 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 15, "step": 1, "default": 4, "description": "True K is 4 — but noise makes lower or higher K plausible too." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 200, "step": 5, "default": 100, "description": "Heavy noise requires many iterations to converge." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 99, "description": "Seed has large impact in noisy environments." },
+      { "id": "n_init", "label": "Re-initialisations", "min": 1, "max": 30, "step": 1, "default": 10, "description": "Multiple inits help escape local minima in noisy data." }
+    ]
+  },
+  {
+    "id": "kmeans_hard_2",
+    "model": "kmeans",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Unknown K — Six True Clusters",
+    "description": "Six clusters of varying density and size. Can you find the right K from inertia alone?",
+    "insight": "Real-world data never tells you K. Use the inertia curve: the elbow reveals the true cluster count.",
+    "dataset": { "type": "variable_density", "params": { "n_clusters": 6, "n_samples": 300 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 20, "step": 1, "default": 3, "description": "Sweep K from 1 to 20 and watch inertia. Where does it stop dropping sharply?" },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 200, "step": 10, "default": 100, "description": "Maximum convergence steps." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 55, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_hard_3",
+    "model": "kmeans",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Ring vs Blob — Shape Failure",
+    "description": "A circular ring cluster surrounding a central blob. K-Means cannot separate these regardless of K.",
+    "insight": "K-Means fails on non-convex shapes. This is its fundamental limitation — requires kernel tricks or DBSCAN.",
+    "dataset": { "type": "ring_blob", "params": { "n_samples": 200 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 10, "step": 1, "default": 2, "description": "Try every value — K-Means cannot correctly separate a ring from an inner blob." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 100, "step": 1, "default": 50, "description": "More iterations won't help when the geometry is wrong." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Controls centroid initialisation." }
+    ]
+  },
+  {
+    "id": "kmeans_hard_4",
+    "model": "kmeans",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Adversarial K Selection",
+    "description": "Visually looks like two obvious clusters but is actually four. Local minima trap the algorithm.",
+    "insight": "Local minima are a core K-Means problem. Multiple random inits (n_init) and the elbow method are the standard mitigations.",
+    "dataset": { "type": "adversarial", "params": { "n_samples": 240 } },
+    "sliders": [
+      { "id": "k", "label": "K (clusters)", "min": 1, "max": 12, "step": 1, "default": 2, "description": "Try K=2, 3, 4 in order — notice how K=2 looks convincing but is wrong." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 1, "max": 100, "step": 1, "default": 50, "description": "Maximum convergence steps." },
+      { "id": "random_seed", "label": "Random Seed", "min": 0, "max": 99, "step": 1, "default": 42, "description": "Different seeds escape different local minima — try several." },
+      { "id": "n_init", "label": "Re-initialisations", "min": 1, "max": 30, "step": 1, "default": 1, "description": "Increase to escape local minima traps." }
+    ]
+  }
+]

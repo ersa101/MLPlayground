@@ -1,0 +1,182 @@
+[
+  {
+    "id": "logistic_low_1",
+    "model": "logistic",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Well-Separated Binary Classes",
+    "description": "Two classes cleanly separated along X. Logistic finds a near-perfect boundary.",
+    "insight": "High C (weak regularization) and low C (strong regularization) give the same boundary here — the data is too clean to show the difference.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.7, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "Inverse regularization strength. High C = fit the data harder. Low C = smoother, more regularised boundary." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Optimiser iteration limit. Too low = not converged; too high = wasted compute." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.7, "description": "Scatter of each class. More noise → more overlap → harder boundary." }
+    ]
+  },
+  {
+    "id": "logistic_low_2",
+    "model": "logistic",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Three Classes (OvR)",
+    "description": "Three-class logistic regression using one-vs-rest. Each boundary is binary.",
+    "insight": "Multi-class logistic fits one boundary per class. The three boundaries meet at a triple-point where uncertainty is highest.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 150, "std": 0.7, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "Regularization inverse. With 3 classes, high C can produce overfit individual boundaries." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.7, "description": "Class scatter." }
+    ]
+  },
+  {
+    "id": "logistic_low_3",
+    "model": "logistic",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Vertical Boundary",
+    "description": "Classes separated purely on X. The boundary is a vertical line — logistic handles this trivially.",
+    "insight": "Logistic regression is a linear model. It finds whatever orientation minimises cross-entropy — doesn't have to be horizontal.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 0.6, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "C value for regularization." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.6, "description": "Class scatter." }
+    ]
+  },
+  {
+    "id": "logistic_low_4",
+    "model": "logistic",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Diagonal Boundary",
+    "description": "Classes separated along a diagonal. Logistic learns a rotated linear boundary.",
+    "insight": "Logistic regression can orient its boundary in any direction — it's not axis-aligned. The coefficient vector is perpendicular to the boundary.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.8, "centers": [[-2, -2], [2, 2]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "C value." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 0.8, "description": "Class scatter." }
+    ]
+  },
+  {
+    "id": "logistic_medium_1",
+    "model": "logistic",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Overlapping Classes — C Matters",
+    "description": "Heavy overlap between two classes. C controls how aggressively the boundary chases misclassifications.",
+    "insight": "High C: boundary tilts to classify outliers correctly, at the cost of generalization. Low C: ignores outliers, produces stable central boundary.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 160, "std": 1.6, "centers": [[-1.5, 0], [1.5, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "Try C=0.05 (smooth boundary) vs C=15 (boundary pulled by outliers)." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 200, "description": "Overlapping classes may need more iterations to converge." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 1.6, "description": "Increase overlap to stress-test C sensitivity." }
+    ]
+  },
+  {
+    "id": "logistic_medium_2",
+    "model": "logistic",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "Imbalanced Classes",
+    "description": "Class 0 has 4x more samples than Class 1. The boundary shifts toward the minority class.",
+    "insight": "Logistic regression with imbalanced data biases toward the majority class. In practice you'd use class_weight='balanced' or oversample.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [160, 40], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "High C makes the model more sensitive to minority-class points near the boundary." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.9, "description": "Scatter for both classes." }
+    ]
+  },
+  {
+    "id": "logistic_medium_3",
+    "model": "logistic",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Non-Linear Data (Model Failure)",
+    "description": "Concentric classes — inner blob vs outer ring. Logistic regression cannot find a useful linear boundary.",
+    "insight": "Logistic regression is fundamentally linear. No value of C fixes the problem — you need kernel methods or a nonlinear model.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.5, "ring_r_min": 2.5, "ring_r_max": 3.5 } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "No C value fixes the nonlinear problem — boundary stays linear." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 200, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.5, "description": "Inner class scatter." }
+    ]
+  },
+  {
+    "id": "logistic_medium_4",
+    "model": "logistic",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Correlated Features",
+    "description": "Features are strongly correlated — the informative axis is diagonal. Logistic recovers the correct boundary orientation.",
+    "insight": "Correlated features don't break logistic regression — it still finds the optimal linear boundary. But interpretation of coefficients becomes ambiguous.",
+    "dataset": { "type": "correlated", "params": { "n_samples": 140, "correlation": 0.9, "sep": 2.0 } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "Regularization strength." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 100, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.7, "description": "Noise added to each class." }
+    ]
+  },
+  {
+    "id": "logistic_hard_1",
+    "model": "logistic",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "Nearly Inseparable",
+    "description": "Heavily overlapping binary classes. The best logistic boundary is barely better than random.",
+    "insight": "When Bayes error is high (true distributions overlap), no linear model can do well. The sigmoid output reflects genuine uncertainty — P≈0.5 everywhere.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 2.5, "centers": [[-0.8, 0], [0.8, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "C barely changes predictions here — boundary is forced to be uncertain." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 300, "description": "More iterations needed in hard cases." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 2.5, "description": "Reduce to see the boundary recover; increase to destroy it." }
+    ]
+  },
+  {
+    "id": "logistic_hard_2",
+    "model": "logistic",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Three Overlapping Classes",
+    "description": "Three messy overlapping classes. Boundaries are barely recoverable.",
+    "insight": "OvR logistic fits three separate binary models. In hard overlap, each boundary shifts depending on how the optimizer balances all three cross-entropies.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 210, "std": 2.0, "centers": [[-2, -1], [2, -1], [0, 2.5]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "Increasing C in overlapping 3-class data causes wild boundary shifts." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 300, "description": "Need more iterations for convergence in overlapping multi-class." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 5.0, "step": 0.1, "default": 2.0, "description": "Heavy noise makes all class boundaries ambiguous." }
+    ]
+  },
+  {
+    "id": "logistic_hard_3",
+    "model": "logistic",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "C Sensitivity — Extreme Regularization",
+    "description": "Moderate overlap. Explore the full range: C=0.01 (massively regularised, flat boundary) vs C=20 (chases every outlier).",
+    "insight": "The decision boundary's position, angle, and probability contours all shift dramatically with C. This is logistic regression's core hyperparameter.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 150, "std": 1.3, "centers": [[-2, 1], [2, -1]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 0.01, "description": "Sweep from 0.01 to 20 — watch the boundary tilt, shift, and confidence contours change." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 200, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 4.0, "step": 0.1, "default": 1.3, "description": "Class scatter." }
+    ]
+  },
+  {
+    "id": "logistic_hard_4",
+    "model": "logistic",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Extreme Class Imbalance",
+    "description": "Class 0: 190 samples. Class 1: 10 samples. Standard logistic regression predicts class 0 for everything.",
+    "insight": "With 95% majority class, the model learns to always predict class 0 — achieving 95% accuracy but 0% recall on the minority. This is why accuracy is a poor metric for imbalanced data.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [190, 10], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "C", "label": "C (regularization)", "min": 0.01, "max": 20.0, "step": 0.01, "default": 1.0, "description": "High C makes the model try harder to classify the 10 minority samples correctly." },
+      { "id": "max_iter", "label": "Max Iterations", "min": 10, "max": 500, "step": 10, "default": 200, "description": "Solver iteration limit." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.9, "description": "Class scatter — keep low so the minority class is identifiable." }
+    ]
+  }
+]

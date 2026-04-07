@@ -1,0 +1,194 @@
+[
+  {
+    "id": "rf_low_1",
+    "model": "randomForest",
+    "difficulty": "low",
+    "case_number": 1,
+    "title": "Clean Binary Split",
+    "description": "Two well-separated classes. Even a single tree gets 100% — watch accuracy stay flat as you add more trees.",
+    "insight": "On clean data, more trees don't help accuracy but do smooth the boundary. OOB error approaches zero quickly.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.7, "centers": [[-3, 0], [3, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 10, "description": "Number of trees in the forest. More trees = smoother boundary and lower OOB variance." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Max depth of each individual tree." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split (sqrt rule). With 2 features, 1 = full randomness." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.7, "description": "Standard deviation of class clusters. Higher = more overlap." }
+    ]
+  },
+  {
+    "id": "rf_low_2",
+    "model": "randomForest",
+    "difficulty": "low",
+    "case_number": 2,
+    "title": "Three Classes",
+    "description": "Three-class problem. See how ensemble voting creates smoother multi-class boundaries than a single tree.",
+    "insight": "Each tree votes for one class. The forest takes the majority. Boundaries are smoother because disagreeing trees cancel noise.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 3, "n_samples": 150, "std": 0.6, "centers": [[-3, -2], [3, -2], [0, 3]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 10, "description": "More trees smooth out individual tree disagreements." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 4, "description": "Max depth of each tree." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.6, "description": "Cluster standard deviation." }
+    ]
+  },
+  {
+    "id": "rf_low_3",
+    "model": "randomForest",
+    "difficulty": "low",
+    "case_number": 3,
+    "title": "Single Tree vs Forest",
+    "description": "Start with n_estimators=1 (just a decision tree) and increase to 30. Watch OOB error drop and boundary smooth.",
+    "insight": "A single tree has high variance — its boundary depends heavily on which samples it saw. The forest average reduces this variance.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 100, "std": 1.0, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 1, "description": "Start at 1 (single tree) and drag to see the forest stabilise." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 5, "description": "Deep trees individually overfit — the forest corrects this." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 1.0, "description": "Cluster standard deviation." }
+    ]
+  },
+  {
+    "id": "rf_low_4",
+    "model": "randomForest",
+    "difficulty": "low",
+    "case_number": 4,
+    "title": "Feature Subsampling",
+    "description": "With only 2 features, max_features=1 means each split is random between X and Y. Toggle to see boundary change.",
+    "insight": "Feature subsampling is what makes trees in a forest decorrelated. Correlated trees don't reduce variance — diverse trees do.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 120, "std": 0.8, "centers": [[-2, -2], [2, 2]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 20, "description": "Number of trees in the forest." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 4, "description": "Max depth per tree." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "1 = max randomness, 2 = same as a single decision tree (no subsampling)." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.8, "description": "Cluster standard deviation." }
+    ]
+  },
+  {
+    "id": "rf_medium_1",
+    "model": "randomForest",
+    "difficulty": "medium",
+    "case_number": 1,
+    "title": "Noisy Overlap",
+    "description": "Two overlapping classes. Compare a shallow forest (depth 2, many trees) vs a deep forest (depth 6, few trees).",
+    "insight": "Shallow + many = high bias, low variance. Deep + few = low bias, high variance. The sweet spot is moderate depth with enough trees.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 160, "std": 1.5, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 15, "description": "More trees reduce variance. Watch OOB error stabilise." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "Deep trees overfit individual noise points — the ensemble corrects some of this." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.5, "max": 4.0, "step": 0.1, "default": 1.5, "description": "Drag right to add more overlap — watch OOB error rise." }
+    ]
+  },
+  {
+    "id": "rf_medium_2",
+    "model": "randomForest",
+    "difficulty": "medium",
+    "case_number": 2,
+    "title": "XOR — Ensemble Power",
+    "description": "XOR pattern. A single depth-1 tree can't solve it — the forest of depth-2 trees can.",
+    "insight": "Forests don't just reduce variance — by combining many shallow trees, they can increase effective depth of representation.",
+    "dataset": { "type": "xor", "params": { "n_samples": 200, "std": 0.5 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 10, "description": "Even with max_depth=1, many trees can approximate the XOR boundary." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 6, "step": 1, "default": 2, "description": "Try depth=1 with many trees — does the forest solve XOR?" },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.5, "description": "Add noise to make XOR harder." }
+    ]
+  },
+  {
+    "id": "rf_medium_3",
+    "model": "randomForest",
+    "difficulty": "medium",
+    "case_number": 3,
+    "title": "Imbalanced Classes",
+    "description": "4:1 class ratio. OOB error is misleading — accuracy is dominated by the majority class.",
+    "insight": "A forest that predicts 'majority class always' gets ~80% accuracy here but 0% recall on the minority. OOB error masks this.",
+    "dataset": { "type": "imbalanced", "params": { "sizes": [160, 40], "std": 0.9, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 20, "description": "More trees don't fix class imbalance — but they stabilise the boundary." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 4, "description": "Deeper trees can carve out minority class regions." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.9, "description": "Cluster standard deviation." }
+    ]
+  },
+  {
+    "id": "rf_medium_4",
+    "model": "randomForest",
+    "difficulty": "medium",
+    "case_number": 4,
+    "title": "Ring vs Blob",
+    "description": "Inner blob surrounded by a ring. The forest handles this well — a single tree needs depth ≥ 4.",
+    "insight": "The ensemble of shallow trees collectively traces the ring boundary. Individual trees only get partial arcs — together they cover it.",
+    "dataset": { "type": "ring", "params": { "n_samples": 200, "inner_std": 0.4, "ring_r_min": 2.2, "ring_r_max": 3.2 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 50, "step": 1, "default": 20, "description": "More trees smooth the circular boundary approximation." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 8, "step": 1, "default": 3, "description": "Even shallow trees contribute partial arcs of the ring." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.4, "description": "Inner blob spread. Larger = harder ring boundary." }
+    ]
+  },
+  {
+    "id": "rf_hard_1",
+    "model": "randomForest",
+    "difficulty": "hard",
+    "case_number": 1,
+    "title": "High Noise — OOB Error Floor",
+    "description": "Heavy noise. Even a large forest hits an OOB error floor — Bayes error is non-zero.",
+    "insight": "More trees can't beat Bayes error. When classes overlap intrinsically, no model can achieve 0 error. OOB tracks this floor.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 2, "n_samples": 200, "std": 2.5, "centers": [[-2, 0], [2, 0]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 100, "step": 1, "default": 30, "description": "Push to 100 — notice OOB stops improving around 20-30 trees." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "Deeper trees overfit harder on noisy data." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 1.0, "max": 5.0, "step": 0.1, "default": 2.5, "description": "Drag right to see OOB error floor rise — this is Bayes error." }
+    ]
+  },
+  {
+    "id": "rf_hard_2",
+    "model": "randomForest",
+    "difficulty": "hard",
+    "case_number": 2,
+    "title": "Many Small Clusters",
+    "description": "Two classes split across 4 sub-clusters each, interleaved. Deep forests handle it; shallow ones struggle.",
+    "insight": "Complex multi-modal distributions require either deep individual trees or many trees that together cover all modes.",
+    "dataset": { "type": "multi_blob", "params": { "n_classes": 2, "blobs_per_class": 4, "n_samples": 200, "std": 0.4 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 80, "step": 1, "default": 25, "description": "More trees help cover fragmented sub-clusters." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "Too shallow and sub-clusters merge into wrong classes." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.4, "description": "Sub-cluster spread." }
+    ]
+  },
+  {
+    "id": "rf_hard_3",
+    "model": "randomForest",
+    "difficulty": "hard",
+    "case_number": 3,
+    "title": "Depth vs Trees Trade-off",
+    "description": "Four-class problem. Keep trees×depth budget fixed: can 50 shallow trees match 5 deep trees?",
+    "insight": "There is no free lunch — total model capacity matters. Shallow+many and deep+few often reach the same OOB error with different boundary shapes.",
+    "dataset": { "type": "blobs", "params": { "n_classes": 4, "n_samples": 240, "std": 0.9, "centers": [[-3, 3], [3, 3], [-3, -3], [3, -3]] } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 80, "step": 1, "default": 10, "description": "Try n=50, depth=2 vs n=5, depth=8 — compare OOB error." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "Each tree's depth limit." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Features sampled per split." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 3.0, "step": 0.1, "default": 0.9, "description": "Cluster spread — harder with higher noise." }
+    ]
+  },
+  {
+    "id": "rf_hard_4",
+    "model": "randomForest",
+    "difficulty": "hard",
+    "case_number": 4,
+    "title": "Checkerboard — Ensemble Limit",
+    "description": "4-class checkerboard. The forest needs both depth AND many trees. One without the other fails.",
+    "insight": "Checkerboards expose that randomness in feature selection can hurt: if each split randomly skips the critical feature, sub-forests solve the wrong problem.",
+    "dataset": { "type": "checkerboard", "params": { "n_samples": 240, "std": 0.4 } },
+    "sliders": [
+      { "id": "n_estimators", "label": "Num Trees", "min": 1, "max": 80, "step": 1, "default": 20, "description": "More trees smooth the staircase approximation of the checkerboard." },
+      { "id": "max_depth", "label": "Max Depth", "min": 1, "max": 10, "step": 1, "default": 5, "description": "Need depth ≥ 4 to resolve all 4 classes." },
+      { "id": "max_features", "label": "Max Features", "min": 1, "max": 2, "step": 1, "default": 1, "description": "Try max_features=2 (no subsampling) and see if it helps or hurts." },
+      { "id": "noise", "label": "Noise Level", "min": 0.1, "max": 2.0, "step": 0.1, "default": 0.4, "description": "Cluster spread within each checkerboard cell." }
+    ]
+  }
+]
